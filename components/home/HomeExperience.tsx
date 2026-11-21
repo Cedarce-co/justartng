@@ -178,7 +178,7 @@ export function HomeExperience({
             transition={{ duration: reduced ? 0 : 0.7, delay: reduced ? 0 : 0.45, ease }}
           >
             The art collection is hung in a 3D studio. Choose an avatar, walk the room and stand in front of each painting, at its real size.
-            {others.length > 0 && <> Through the door: {others.map((room) => room.name).join(" and ")}.</>}
+            {others.length > 0 && <> Through the door: {others.length > 1 ? `${others.slice(0, -1).map((room) => room.name).join(", ")} and ${others.at(-1)!.name}` : others[0].name}.</>}
           </motion.p>
           <motion.div
             className="mt-10 flex w-full flex-col items-center gap-3"

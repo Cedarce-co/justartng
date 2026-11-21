@@ -37,6 +37,21 @@
     ]
   },
   {
+    "id": "john",
+    "name": "Omotosho John",
+    "subtitle": "Featured artist",
+    "welcome": "Welcome to the room of Omotosho John, featured artist at Hues That Heal 2.0. His paintings, many built up thick with the knife, keep finding light in hard places: a storm, an empty jar, a dark room where glory falls.",
+    "wallColor": "#f1eee9",
+    "works": [
+      "waiting-beside-the-empty-jars",
+      "glory-in-the-upper-room",
+      "just-one-touch",
+      "the-gathering",
+      "peace-in-chaos-2026",
+      "the-narrow-way"
+    ]
+  },
+  {
     "id": "hues-1",
     "name": "Hues That Heal 1.0",
     "subtitle": "The first collection",

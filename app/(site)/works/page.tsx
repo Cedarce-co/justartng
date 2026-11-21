@@ -7,7 +7,7 @@ import { InteractiveImage } from "@/components/InteractiveImage";
 
 export const metadata: Metadata = {
   title: "Collection of works",
-  description: "The works of Hues That Heal: Faith Alive (Hues That Heal 2.0), featured artist Melody Osagie, and Hues That Heal 1.0.",
+  description: "The works of Hues That Heal: Faith Alive (Hues That Heal 2.0), featured artists Melody Osagie and Omotosho John, and Hues That Heal 1.0.",
 };
 
 export default async function WorksPage({ searchParams }: { searchParams: Promise<{ notice?: string }> }) {

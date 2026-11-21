@@ -229,7 +229,25 @@ export function StudioCompanion({
     const MAIN = "exhibition";
     const MELODY = "melody";
     const FIRST = "hues-1";
+    const JOHN = "john";
     const notes: (() => Note | null)[] = [
+      only([JOHN], () => ({
+        key: "john-knife",
+        text: "Get close to Glory in the Upper Room: John builds the paint up thick with a knife, so the light catches every ridge.",
+        ttl: 14000,
+        actions: [goTo("Show me", "glory-in-the-upper-room")],
+      })),
+      only([JOHN], () => ({ key: "john-light", text: "Notice how every painting in this room hides a light somewhere: a bulb, a lit window, a bar of gold." })),
+      only([JOHN], () => ({
+        key: "quiz-hem",
+        text: "Quiz time! In which painting does a hand reach for the hem of a robe?",
+        ttl: 16000,
+        actions: [
+          { label: "Just One Touch", run: () => show({ key: "quiz-hem-right", text: "Yes! Twelve years of waiting, and one touch was enough. Want to see it up close?", actions: [goTo("Take me there", "just-one-touch")] }) },
+          { label: "The Gathering", run: () => show({ key: "quiz-hem-wrong", text: "Close! The crowd there is looking up at the gold. The hand is in Just One Touch.", actions: [goTo("Show me", "just-one-touch")] }) },
+          { label: "Empty Jars", run: () => show({ key: "quiz-hem-wrong2", text: "Good guess, but at Cana they're waiting by the jars. The hand is in Just One Touch.", actions: [goTo("Show me", "just-one-touch")] }) },
+        ],
+      })),
       only([MELODY], () => ({
         key: "melody-fabric",
         text: "Look closely: Melody works real Ankara fabric into some of her drawings. Can you spot it?",

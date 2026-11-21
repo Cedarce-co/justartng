@@ -5,7 +5,7 @@ import { isStudioOpen } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Visual Studio",
-  description: "Walk the rooms of the 3D studio: Faith Alive (Hues That Heal 2.0), Melody Osagie, and Hues That Heal 1.0.",
+  description: "Walk the rooms of the 3D studio: Faith Alive (Hues That Heal 2.0), Melody Osagie, Omotosho John, and Hues That Heal 1.0.",
 };
 
 // The studio opens on the day of the exhibition, so check the time on every visit.
