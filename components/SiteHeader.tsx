@@ -68,6 +68,15 @@ export function SiteHeader({ studioOpen }: { studioOpen: boolean }) {
               >
                 {link.label}
               </motion.span>
+              {/* Points the way, nudging right like the drag buttons' arrows */}
+              <motion.span
+                aria-hidden="true"
+                className={home ? "text-[#f5d08a]" : "text-accent"}
+                animate={reduced ? undefined : { x: [0, 5, 0] }}
+                transition={reduced ? undefined : { duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+              >
+                &rarr;
+              </motion.span>
             </MotionLink>
           ))}
         </nav>
