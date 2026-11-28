@@ -1,5 +1,5 @@
 import { HomeExperience } from "@/components/home/HomeExperience";
-import { isStudioOpen, mainRoom, rooms, site, splitEvents, studioHref, studioOpensAt } from "@/lib/content";
+import { getRoom, isSold, isStudioOpen, mainRoom, roomWorks, rooms, site, splitEvents, studioHref, studioOpensAt, textureUrl } from "@/lib/content";
 import { formatWhen, publicText, safeHttpUrl } from "@/lib/format";
 
 // Re-check every few minutes, so the studio buttons unlock on the opening day.
@@ -29,6 +29,19 @@ function artistDetails() {
   };
 }
 
+/** Hues That Heal 1.0, for its own section on the home page. */
+function firstCollection() {
+  const room = getRoom("hues-1");
+  if (!room) return null;
+  const list = roomWorks(room);
+  return {
+    name: room.name,
+    href: studioHref(room),
+    count: list.length,
+    sold: list.filter(isSold).length,
+  };
+}
+
 export default function HomePage() {
   const next = splitEvents().upcoming[0];
   const start = next ? Date.parse(next.startsAt) : Number.NaN;
@@ -52,7 +65,18 @@ export default function HomePage() {
         subtitle: mainRoom.subtitle,
         open: isStudioOpen(),
         opensAt: studioOpensAt(),
-        rooms: rooms.map((room) => ({ id: room.id, name: room.name, subtitle: room.subtitle, href: studioHref(room) })),
+        rooms: rooms.map((room) => {
+          const [first] = roomWorks(room);
+          return {
+            id: room.id,
+            name: room.name,
+            subtitle: room.subtitle,
+            href: studioHref(room),
+            count: room.works.length,
+            // The room's first painting, as the cover of its card.
+            cover: first ? { src: textureUrl(first.image, "standard"), width: first.imageWidth, height: first.imageHeight } : null,
+          };
+        }),
       }}
       event={
         next
@@ -67,6 +91,7 @@ export default function HomePage() {
             }
           : null
       }
+      firstCollection={firstCollection()}
     />
   );
 }

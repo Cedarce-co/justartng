@@ -7,6 +7,9 @@ export type GlideTarget = {
   focusY: number;
   focusZ: number;
   span: number;
+  /** The painting's outer size with its frame, in metres, so the camera can fit the whole thing on screen. */
+  width?: number;
+  height?: number;
 };
 
 export const galleryBus: {

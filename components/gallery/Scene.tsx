@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import type { Room, Wall, Work } from "@/lib/content";
-import { DOOR, LABEL_WIDTH, ROOM, hangWork, labelPose } from "@/lib/gallery";
+import { DOOR, FRAME, LABEL_WIDTH, ROOM, hangWork, labelPose } from "@/lib/gallery";
 
 export type HungWork = Work & { wall: Wall; position: number };
 import { galleryBus } from "@/components/gallery/bus";
@@ -148,7 +148,7 @@ function Artwork({ work, index, texture }: { work: HungWork; index: number; text
     <group position={[place.x, place.y, place.z]} rotation={[0, place.rotY, 0]} userData={{ workIndex: index }}>
       <FrameTitle text={work.title} y={work.heightM / 2 + 0.04 + TITLE_HEIGHT * 1.1} index={index} sold={work.status === "sold"} />
       <mesh position={[0, 0, 0.025]} userData={{ workIndex: index }}>
-        <boxGeometry args={[work.widthM + 0.08, work.heightM + 0.08, 0.05]} />
+        <boxGeometry args={[work.widthM + FRAME * 2, work.heightM + FRAME * 2, 0.05]} />
         <meshStandardMaterial color="#1d1a17" roughness={0.6} />
       </mesh>
       <mesh position={[0, 0, 0.055]} userData={{ workIndex: index }}>
@@ -268,7 +268,7 @@ function Walker({
     toLook: number;
     t: number;
   } | null>(null);
-  const shot = useRef<{ focus: THREE.Vector3; span: number; yaw: number } | null>(null);
+  const shot = useRef<{ focus: THREE.Vector3; span: number; width: number; height: number; yaw: number } | null>(null);
   const keys = useRef<Record<string, boolean>>({});
   const nudge = useRef({ x: 0, z: 0 });
   const interruptRef = useRef(onInterrupt);
@@ -413,6 +413,8 @@ function Walker({
       shot.current = {
         focus: new THREE.Vector3(request.focusX, request.focusY, request.focusZ),
         span: request.span,
+        width: request.width ?? request.span,
+        height: request.height ?? request.span,
         yaw: request.faceYaw,
       };
       if (galleryBus.reduced) {
@@ -517,15 +519,18 @@ function Walker({
     const viewing = galleryBus.viewing && shot.current;
     let targetFov = 52;
     if (viewing && shot.current) {
-      const { focus, span, yaw: face } = shot.current;
+      const { focus, span, width, height, yaw: face } = shot.current;
       const half = THREE.MathUtils.degToRad(18);
       const aspect = (camera as THREE.PerspectiveCamera).aspect || 1;
       const halfAcross = Math.tan(half) * aspect;
       // Desktop: the painting fills most of the height beside the details card.
-      // Phones: it fills nearly the full width and most of the height, sitting just above the card.
+      // Phones: it fills most of the width and height, sitting just above the card.
       const fill = galleryBus.wide ? 0.74 : 0.62;
-      const fitHeight = span / (2 * Math.tan(half) * fill);
-      const fitWidth = span / (2 * halfAcross * 0.96);
+      // Sized by the framed painting, not its longest side. On phones the camera tilts down a little,
+      // which widens the bottom corners on screen, so leave a wider margin there to keep the sides in view.
+      const across = galleryBus.wide ? 0.96 : 0.88;
+      const fitHeight = height / (2 * Math.tan(half) * fill);
+      const fitWidth = width / (2 * halfAcross * across);
       const dist = THREE.MathUtils.clamp(Math.max(fitHeight, fitWidth), galleryBus.wide ? 1.7 : 1.1, galleryBus.wide ? 3.3 : 7);
       const nx = Math.sin(face);
       const nz = Math.cos(face);

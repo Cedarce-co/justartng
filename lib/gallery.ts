@@ -30,6 +30,9 @@ export const DOOR_VIEW = {
   span: DOOR.h,
 };
 
+/** The frame around each painting, on each side, in metres. */
+export const FRAME = 0.04;
+
 /** Usable length of each wall, keeping paintings clear of the corners. */
 const SPAN = { back: 13, side: 7.2 } as const;
 
@@ -81,6 +84,9 @@ export function hangWork(work: { wall: string; position: number; widthM: number;
       focusY: position.y,
       focusZ: position.z,
       span: Math.max(work.widthM, work.heightM),
+      // The frame adds 4 cm on every side (see the frame box in Scene).
+      width: work.widthM + FRAME * 2,
+      height: work.heightM + FRAME * 2,
     },
   };
 }

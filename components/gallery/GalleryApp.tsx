@@ -510,8 +510,8 @@ export default function GalleryApp({ initialSlug, initialRoom }: { initialSlug: 
               const seen = viewed.length;
               setFarewell(
                 seen > 1
-                  ? `Thanks for walking with us! You saw ${seen} paintings today. See you at Hues That Heal 2.0.`
-                  : "Thanks for stopping by! Come back any time. See you at Hues That Heal 2.0.",
+                  ? `Thank you for walking with us! You saw ${seen} paintings today.`
+                  : "Thank you for stopping by! Come back any time.",
               );
               window.setTimeout(() => router.push("/"), reduced ? 1200 : 2200);
             }}

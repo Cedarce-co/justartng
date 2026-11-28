@@ -17,6 +17,8 @@ const ENTER_AT = 0.7;
 const SIZES = {
   md: { track: "h-20 max-w-lg sm:h-24", text: "pl-24 pr-12 sm:pl-28", hint: "text-[11px] sm:text-xs", label: "text-base sm:text-lg", knob: "text-2xl" },
   sm: { track: "h-16", text: "pl-[4.5rem] pr-10", hint: "text-[10px]", label: "text-sm", knob: "text-xl" },
+  /** Inside a card: just the knob and "Drag to enter"; the card around it says where. */
+  xs: { track: "h-12 sm:h-14", text: "pl-12 pr-7 sm:pl-14", hint: "text-[9px] sm:text-[10px]", label: "hidden", knob: "text-base" },
 } as const;
 
 export function DragToEnter({ href, label, hint = "Drag to enter", size = "md" }: { href: string; label: string; hint?: string; size?: keyof typeof SIZES }) {
@@ -50,16 +52,43 @@ export function DragToEnter({ href, label, hint = "Drag to enter", size = "md" }
   };
 
   return (
-    <div
+    <motion.div
       ref={track}
       className={`relative flex w-full select-none items-center overflow-hidden rounded-full border border-white/35 bg-white/[0.04] p-2 backdrop-blur-sm ${s.track}`}
+      // A gold glow that breathes around the pill, so the way in is the first thing the eye finds.
+      animate={
+        reduced || entering
+          ? undefined
+          : {
+              boxShadow: ["0 0 0 0 rgba(245,184,46,0)", "0 0 0 3px rgba(245,184,46,0.55), 0 0 36px 4px rgba(245,184,46,0.35)", "0 0 0 0 rgba(245,184,46,0)"],
+              borderColor: ["rgba(255,255,255,0.35)", "rgba(245,208,138,0.9)", "rgba(255,255,255,0.35)"],
+            }
+      }
+      transition={reduced ? undefined : { duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
     >
+      {/* A band of light that sweeps across now and then */}
+      {!reduced && !entering && (
+        <motion.span
+          className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent"
+          initial={{ x: "-120%" }}
+          animate={{ x: ["-120%", "420%"] }}
+          transition={{ duration: 1.3, repeat: Infinity, repeatDelay: 2.4, ease: "easeInOut", delay: 0.6 }}
+          aria-hidden="true"
+        />
+      )}
+
       {/* Trail that fills as the knob moves */}
       <motion.span className="absolute inset-y-2 left-2 rounded-full bg-gradient-to-r from-[#1748c4]/70 to-[#2f7bf0]/40" style={{ width: fill }} aria-hidden="true" />
 
       <motion.span className={`pointer-events-none relative flex flex-1 flex-col text-left ${s.text}`} style={{ opacity: textFade }} aria-hidden="true">
-        <span className={`font-semibold uppercase tracking-[0.24em] text-[#f5d08a] ${s.hint}`}>{entering ? "Opening the studio…" : hint}</span>
-        <span className={`mt-1 leading-snug text-white/90 ${s.label}`}>{label}</span>
+        <motion.span
+          className={`font-semibold uppercase tracking-[0.24em] text-[#f5d08a] ${s.hint}`}
+          animate={reduced || entering ? undefined : { opacity: [0.65, 1, 0.65] }}
+          transition={reduced ? undefined : { duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+        >
+          {entering ? "Opening the studio…" : hint}
+        </motion.span>
+        <span className={`mt-1 font-semibold leading-snug text-white ${s.label}`}>{label}</span>
       </motion.span>
 
       {/* Chevrons pointing the way */}
@@ -74,6 +103,20 @@ export function DragToEnter({ href, label, hint = "Drag to enter", size = "md" }
           </motion.span>
         ))}
       </span>
+
+      {/* Ripples spreading from the knob, travelling with it */}
+      {!reduced &&
+        !entering &&
+        [0, 1].map((i) => (
+          <motion.span
+            key={i}
+            className="pointer-events-none absolute left-2 top-2 aspect-square h-[calc(100%-1rem)] rounded-full border-2 border-[#f5d08a]"
+            style={{ x }}
+            animate={{ scale: [1, 1.55], opacity: [0.7, 0] }}
+            transition={{ duration: 1.8, repeat: Infinity, delay: i * 0.9, ease: "easeOut" }}
+            aria-hidden="true"
+          />
+        ))}
 
       <MotionLink
         ref={knob}
@@ -99,8 +142,15 @@ export function DragToEnter({ href, label, hint = "Drag to enter", size = "md" }
         animate={reduced || entering ? undefined : { scale: [1, 1.07, 1] }}
         transition={reduced ? undefined : { duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
       >
-        <span aria-hidden="true">&rarr;</span>
+        {/* The arrow nudges right: this is the way to drag */}
+        <motion.span
+          aria-hidden="true"
+          animate={reduced || entering ? undefined : { x: [0, 6, 0, 6, 0, 0] }}
+          transition={reduced ? undefined : { duration: 2.4, repeat: Infinity, times: [0, 0.12, 0.24, 0.36, 0.48, 1], ease: "easeInOut" }}
+        >
+          &rarr;
+        </motion.span>
       </MotionLink>
-    </div>
+    </motion.div>
   );
 }

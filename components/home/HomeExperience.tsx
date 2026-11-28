@@ -4,7 +4,8 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArtistSection, type ArtistDetails } from "@/components/home/ArtistSection";
 import { CountdownToast } from "@/components/home/CountdownToast";
-import { DragToEnter } from "@/components/home/DragToEnter";
+import { FirstCollectionSection, type FirstCollection } from "@/components/home/FirstCollectionSection";
+import { RoomCard, type StudioRoom } from "@/components/home/RoomCard";
 import { StudioInvite } from "@/components/home/StudioInvite";
 import { StudioLines } from "@/components/home/Blueprint";
 import { HeroInvitation, type HeroDetails } from "@/components/home/HeroInvitation";
@@ -27,7 +28,7 @@ export type StudioDetails = {
   /** Whether the studio was open when the page was made; the page keeps checking after that. */
   open: boolean;
   opensAt: number;
-  rooms: { id: string; name: string; subtitle: string; href: string }[];
+  rooms: StudioRoom[];
 };
 
 export type HomeEvent = {
@@ -40,22 +41,37 @@ export type HomeEvent = {
   map: string | null;
 };
 
+/** A small heading between two rules, above each column of room cards. */
+function ColumnLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-white/60">
+      <span className="h-px flex-1 bg-white/20" aria-hidden="true" />
+      {children}
+      <span className="h-px flex-1 bg-white/20" aria-hidden="true" />
+    </p>
+  );
+}
+
 export function HomeExperience({
   hero,
   artist,
   event,
   studio,
+  firstCollection,
 }: {
   hero: HeroDetails;
   artist: ArtistDetails;
   event: HomeEvent | null;
   studio: StudioDetails;
+  firstCollection: FirstCollection | null;
 }) {
   const reduced = useReducedMotion();
   const roomLine = `${studio.room}: the paintings of ${studio.subtitle}, in 3D.`;
   // Before the opening day the studio is only announced: no ways in. On the day, everything below switches on.
   const open = useStudioOpen(studio.opensAt, studio.open);
   const [main, ...others] = studio.rooms;
+  // Hues That Heal 1.0 has its own section below, so only the featured artists get buttons here.
+  const featured = others.filter((room) => room.id !== "hues-1");
   const roomNames = studio.rooms.map((room) => room.name);
   const roomList = `${roomNames.slice(0, -1).join(", ")} and ${roomNames.at(-1)}`;
 
@@ -187,20 +203,46 @@ export function HomeExperience({
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: reduced ? 0 : 0.7, delay: reduced ? 0 : 0.55, ease }}
           >
-            {main && <DragToEnter href={main.href} hint="Drag to enter the 3D studio" label="Walk the Hues That Heal 2.0 collection" />}
-            {/* The other rooms, each with its own way in */}
-            {others.length > 0 && (
-              <div className="grid w-full max-w-lg gap-3 sm:grid-cols-2">
-                {others.map((room) => (
-                  <DragToEnter key={room.id} size="sm" href={room.href} hint="Drag to enter" label={room.name} />
-                ))}
-              </div>
-            )}
+            {/*
+              The rooms as cards. Phones: Lekan's wide card, then the featured artists side by side.
+              Desktop: two columns, Lekan on the left, the featured artists on the right.
+              On desktop the block is wider than the text column above it, centred on the page.
+            */}
+            <div className="grid w-full max-w-lg gap-7 lg:w-[60rem] lg:max-w-[calc(100vw-4rem)] lg:grid-cols-2 lg:gap-6">
+              {main && (
+                <div className="flex flex-col">
+                  <ColumnLabel>Lead artist</ColumnLabel>
+                  <RoomCard
+                    room={main}
+                    index={0}
+                    wide
+                    className="mt-4 lg:flex-1"
+                    title="Olalekan “Swanky” Isiaka"
+                    eyebrow={`${main.count} works`}
+                    note={`${main.name} · ${main.subtitle}`}
+                  />
+                </div>
+              )}
+              {featured.length > 0 && (
+                <div className="flex flex-col">
+                  <ColumnLabel>Featured artists</ColumnLabel>
+                  <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4">
+                    {featured.map((room, index) => (
+                      <li key={room.id}>
+                        <RoomCard room={room} index={index + 1} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
           </motion.div>
             </>
           )}
         </div>
       </section>
+
+      {firstCollection && <FirstCollectionSection collection={firstCollection} open={open} />}
     </div>
   );
 }
