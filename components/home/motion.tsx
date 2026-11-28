@@ -116,7 +116,7 @@ export function HeroTitle() {
       }}
     >
       <motion.span className="block" variants={reduced ? undefined : lineVariants}>
-        Anticipate
+        Experience
       </motion.span>
       <motion.span className="mt-1 flex items-center gap-4 sm:gap-6" variants={reduced ? undefined : lineVariants}>
         <motion.span

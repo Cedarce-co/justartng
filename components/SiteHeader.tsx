@@ -11,7 +11,7 @@ export function SiteHeader({ studioOpen }: { studioOpen: boolean }) {
   const home = usePathname() === "/";
   const reduced = useReducedMotion();
   // Leads to the 3D studio section at the end of the home page: the way in once it's open, a preview until then.
-  const links = [{ href: "/#studio", label: studioOpen ? "See 3D Exhibition" : "Anticipate 3D Studio" }];
+  const links = [{ href: "/#studio", label: studioOpen ? "See 3D Exhibition" : "3D Studio Coming Soon" }];
 
   return (
     <motion.header

@@ -124,7 +124,7 @@ export function HomeExperience({
               show: { transition: { staggerChildren: reduced ? 0 : 0.12, delayChildren: reduced ? 0 : 0.08 } },
             }}
           >
-            {[open ? "Walk the" : "Anticipate the", "collection"].map((line) => (
+            {[open ? "Walk the" : "Discover the", "collection"].map((line) => (
               <motion.span
                 key={line}
                 className="block"

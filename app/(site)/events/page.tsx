@@ -5,7 +5,7 @@ import { formatWhen, publicText } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Events",
-  description: "Gatherings around Anticipate Hues that Heal 2.0.",
+  description: "Gatherings around Hues That Heal 2.0.",
 };
 
 export default function EventsPage() {

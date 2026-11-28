@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Register",
-  description: "Register for a gathering around Anticipate Hues that Heal 2.0.",
+  description: "Register for a gathering around Hues That Heal 2.0.",
 };
 
 export default async function RegisterPage({ params }: { params: Promise<{ slug: string }> }) {
