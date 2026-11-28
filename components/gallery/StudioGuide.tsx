@@ -6,6 +6,25 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 /** Studio surfaces: smoked glass over the room, never the website's blue. */
 export const GLASS = "border border-white/10 bg-black/65 text-white shadow-[0_20px_60px_rgba(0,0,0,0.45)] backdrop-blur-md";
 
+/**
+ * A large, always-visible round X for closing a studio box. It's big enough to tap easily on a phone,
+ * and has a light ring so it shows up over any painting.
+ */
+export function CloseButton({ label, onClick, className = "" }: { label: string; onClick: () => void; className?: string }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      className={`grid size-10 place-items-center rounded-full border-2 border-white/70 bg-black/85 text-white shadow-[0_6px_20px_rgba(0,0,0,0.5)] backdrop-blur-md transition-colors hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${className}`}
+    >
+      <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+        <path d="M5 5l10 10M15 5L5 15" />
+      </svg>
+    </button>
+  );
+}
+
 const spring = { type: "spring" as const, stiffness: 240, damping: 30 };
 const linkButton = "min-h-11 text-sm font-semibold text-white underline-offset-4 decoration-white/60 hover:underline";
 
@@ -100,7 +119,8 @@ export function GuideOffer({ onTour, onDecline }: { onTour: () => void; onDeclin
       exit={reduced ? { opacity: 0, transition: { duration: 0.01 } } : { opacity: 0, y: 40, transition: { duration: 0.25 } }}
       transition={reduced ? { duration: 0.01 } : { ...spring, delay: 0.4 }}
     >
-      <p className="text-sm leading-relaxed text-white/85">First time in the studio? We can show you how to move around and visit the paintings.</p>
+      <CloseButton label="Close" onClick={onDecline} className="absolute -right-2 -top-3" />
+      <p className="pr-6 text-sm leading-relaxed text-white/85">First time in the studio? We can show you how to move around and visit the paintings.</p>
       <div className="mt-3 flex items-center gap-6">
         <button type="button" className={linkButton} onClick={onTour}>
           Show me around
@@ -144,6 +164,7 @@ export function GuideTip({ steps, index, onNext, onSkip }: { steps: GuideStep[];
       exit={{ opacity: 0 }}
       transition={reduced ? { duration: 0.01 } : spring}
     >
+      <CloseButton label="Close the guide" onClick={onSkip} className="absolute -right-2 -top-3 z-10" />
       {spot?.arrow === "left" && (
         <span className="absolute -left-1.5 size-3 rotate-45 border-b border-l border-white/10 bg-black/65" style={{ top: spot.arrowAt - 6 }} aria-hidden="true" />
       )}
@@ -159,7 +180,7 @@ export function GuideTip({ steps, index, onNext, onSkip }: { steps: GuideStep[];
           exit={reduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
           transition={{ duration: reduced ? 0 : 0.2 }}
         >
-          <h2 className="font-display text-lg font-semibold">{step.title}</h2>
+          <h2 className="pr-6 font-display text-lg font-semibold">{step.title}</h2>
           <p className="mt-1.5 text-sm leading-relaxed text-white/80">{step.body}</p>
         </motion.div>
       </AnimatePresence>

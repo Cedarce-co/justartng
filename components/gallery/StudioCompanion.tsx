@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { galleryBus } from "@/components/gallery/bus";
 import type { HungWork } from "@/components/gallery/Scene";
-import { GLASS } from "@/components/gallery/StudioGuide";
+import { CloseButton, GLASS } from "@/components/gallery/StudioGuide";
 import { buyLabel, isSold, site, type Room } from "@/lib/content";
 import { DOOR, hangWork } from "@/lib/gallery";
 
@@ -75,6 +75,10 @@ function pickSpot(viewing: boolean, last: string | undefined) {
 /** Seconds between notes: contextual nudges can come sooner than general chatter. */
 const GAP_CONTEXT = 7;
 const GAP_GENERAL = 16;
+/** Phones have less room, so the guide chats less there: longer between general notes... */
+const GAP_GENERAL_PHONE = 40;
+/** ...and closing a note with the X keeps it quiet for a while longer (on desktop, a little). */
+const DISMISS_QUIET_MS = { phone: 60000, desktop: 15000 };
 const IDLE_SECONDS = 25;
 const TYPING_MS = 750;
 
@@ -191,6 +195,12 @@ export function StudioCompanion({
     setTyping(false);
     lastHidden.current = performance.now();
   }, []);
+
+  /** The visitor closed the note themselves: hide it, and give them some quiet before the next one. */
+  const dismiss = useCallback(() => {
+    hide();
+    lastHidden.current += galleryBus.wide ? DISMISS_QUIET_MS.desktop : DISMISS_QUIET_MS.phone;
+  }, [hide]);
 
   useEffect(() => {
     if (!typing) return;
@@ -582,7 +592,7 @@ export function StudioCompanion({
         return;
       }
 
-      if (quiet >= GAP_GENERAL) show(generalNote());
+      if (quiet >= (galleryBus.wide ? GAP_GENERAL : GAP_GENERAL_PHONE)) show(generalNote());
     }, 1000);
     return () => window.clearInterval(timer);
   }, [active, farewell, show, hide, surprise, generalNote]);
@@ -666,14 +676,7 @@ export function StudioCompanion({
           )}
 
           {!farewell && (
-            <button
-              type="button"
-              aria-label="Hide this message"
-              className={`absolute -top-2 grid size-6 place-items-center rounded-full bg-black/70 text-sm leading-none text-white/70 opacity-100 transition-opacity hover:text-white sm:opacity-0 sm:group-hover:opacity-100 ${guideOnRight ? "left-0" : "right-0"}`}
-              onClick={hide}
-            >
-              &times;
-            </button>
+            <CloseButton label="Hide this message" onClick={dismiss} className={`absolute -top-5 z-10 ${guideOnRight ? "-left-1" : "-right-1"}`} />
           )}
         </motion.aside>
       )}

@@ -13,7 +13,6 @@ import { galleryBus } from "@/components/gallery/bus";
 import { GalleryFallback } from "@/components/gallery/GalleryFallback";
 import { Scene } from "@/components/gallery/Scene";
 import { GLASS, GuideOffer, GuideTip, KeyHints, type GuideStep } from "@/components/gallery/StudioGuide";
-import { StudioMenu } from "@/components/gallery/StudioMenu";
 import { StudioCompanion } from "@/components/gallery/StudioCompanion";
 import { STUDIO_VISITED_KEY } from "@/components/home/StudioInvite";
 import type { Gender } from "@/components/gallery/Visitor";
@@ -41,7 +40,7 @@ function guideSteps(rooms: Room[]): GuideStep[] {
   const steps: GuideStep[] = [
     { title: "Look around", body: "Drag anywhere in the room to look. On a keyboard, the ← → arrow keys turn you around, and ↑ ↓ look up and down.", anchor: "look" },
     { title: "Walk", body: "Use W A S D to walk, and hold Shift to go faster. You can also use two fingers on a trackpad, or tap a spot on the floor.", anchor: "walk" },
-    { title: "Visit a painting", body: "Choose a painting here, or tap one on the wall. You’ll walk over to it and its story opens beside you.", anchor: { id: "tour-list" }, needsMenu: true },
+    { title: "Visit a painting", body: "Tap any painting on the wall. You’ll walk over to it and its story opens beside you.", anchor: "look" },
   ];
   if (rooms.length > 1) {
     steps.push({
@@ -216,9 +215,7 @@ export default function GalleryApp({ initialSlug, initialRoom }: { initialSlug: 
   const [passing, setPassing] = useState(false);
   const doorTimers = useRef<number[]>([]);
   const openDoorRef = useRef<() => void>(() => {});
-  const tourStep = tour !== null ? steps[tour] : null;
   const [support, setSupport] = useState<"checking" | "ok" | "no">("checking");
-  const [menuOpen, setMenuOpen] = useState(false);
   const [current, setCurrent] = useState(-1);
   const [booted, setBooted] = useState(false);
   const [gender, setGender] = useState<Gender | null>(null);
@@ -228,7 +225,6 @@ export default function GalleryApp({ initialSlug, initialRoom }: { initialSlug: 
   const [viewed, setViewed] = useState<string[]>([]);
   const [farewell, setFarewell] = useState<string | null>(null);
   const eventDate = useMemo(upcomingDate, []);
-  const closeMenu = useCallback(() => setMenuOpen(false), []);
   const panelRef = useRef<HTMLElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const openedFromLink = useRef(false);
@@ -317,11 +313,6 @@ export default function GalleryApp({ initialSlug, initialRoom }: { initialSlug: 
   const nextStep = useCallback(() => {
     setTour((step) => (step !== null && step + 1 < steps.length ? step + 1 : null));
   }, [steps.length]);
-
-  // Steps about the menu open it so the visitor can see what's being described.
-  useEffect(() => {
-    if (tourStep?.needsMenu) setMenuOpen(true);
-  }, [tourStep]);
 
   const close = useCallback(() => {
     heading.current = -1;
@@ -463,20 +454,8 @@ export default function GalleryApp({ initialSlug, initialRoom }: { initialSlug: 
         aria-hidden="true"
       />
 
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between gap-3 p-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
-        <StudioMenu
-          room={room}
-          titles={hung.map((item) => item.title)}
-          sold={hung.map((item) => isSold(item))}
-          current={current}
-          open={menuOpen}
-          onToggle={() => setMenuOpen((open) => !open)}
-          onPick={(index) => {
-            // On phones the open list would cover the painting, so tuck it away.
-            if (window.innerWidth < 640) setMenuOpen(false);
-            approach(index);
-          }}
-        />
+      {/* Just the sound and leave buttons, top right: visitors find paintings by walking and tapping. */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-end gap-3 p-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
         <motion.div
           className="pointer-events-auto flex items-center gap-2"
           initial={reduced ? false : { opacity: 0, x: 40 }}
@@ -609,7 +588,6 @@ export default function GalleryApp({ initialSlug, initialRoom }: { initialSlug: 
           eventDate={eventDate}
           farewell={farewell}
           onVisit={approach}
-          onFocusChat={closeMenu}
         />
       )}
       <AnimatePresence>
