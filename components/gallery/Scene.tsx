@@ -153,7 +153,12 @@ function Artwork({ work, index, texture }: { work: HungWork; index: number; text
       </mesh>
       <mesh position={[0, 0, 0.055]} userData={{ workIndex: index }}>
         <planeGeometry args={[work.widthM, work.heightM]} />
-        <meshBasicMaterial map={texture ?? undefined} color={texture ? "#ffffff" : "#cfcac0"} toneMapped={false} />
+        {/*
+          Keyed on the texture so a fresh material is made once the image arrives. Adding a map to a
+          material that was first drawn without one doesn't recompile its shader, so the painting would
+          stay plain white. This only showed online, where images arrive after the first frame.
+        */}
+        <meshBasicMaterial key={texture?.uuid ?? "loading"} map={texture ?? undefined} color={texture ? "#ffffff" : "#cfcac0"} toneMapped={false} />
       </mesh>
     </group>
   );
