@@ -363,11 +363,11 @@ export function StudioCompanion({
       })),
       () => ({
         key: "visit",
-        text: eventDate ? `Hues That Heal 2.0 opens on ${eventDate}. Will we see you there?` : "Will we see you at the exhibition in person?",
+        text: "Welcome to Hues That Heal 2.0! Are you visiting from the exhibition, or from home?",
         ttl: 14000,
         actions: [
-          { label: "I'll be there!", run: () => show({ key: "visit-yes", text: "Wonderful! Remember to reserve your place on the home page. Seeing them in person is something else." }) },
-          { label: "Maybe", run: () => show({ key: "visit-maybe", text: "No pressure. The studio is open whenever you are." }) },
+          { label: "At the exhibition", run: () => show({ key: "visit-here", text: "Wonderful! Enjoy seeing them in person. This studio stays open whenever you want another look." }) },
+          { label: "From home", run: () => show({ key: "visit-home", text: "So glad you could join us online. Take your time: every room is yours to walk." }) },
         ],
       }),
       () => ({ key: "challenge", text: "Mini challenge: visit three paintings you haven't seen yet. I'll cheer you on!", ttl: 10000, actions: [{ label: "I'm in!", run: surprise }] }),

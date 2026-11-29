@@ -21,11 +21,12 @@ export type HeroDetails = {
   credit: string;
 };
 
-function TicketIcon() {
+/** A cube, for the 3D exhibition. */
+function CubeIcon() {
   return (
     <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" className="size-8">
-      <path d="M4 9a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v3.5a3.5 3.5 0 0 0 0 7V23a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3.5a3.5 3.5 0 0 0 0-7V9Z" />
-      <path d="M10 13h12M10 19h8" strokeLinecap="round" />
+      <path d="M16 3 28 9.5v13L16 29 4 22.5v-13L16 3Z" />
+      <path d="M4 9.5 16 16l12-6.5M16 16v13" />
     </svg>
   );
 }
@@ -58,6 +59,13 @@ function Detail({ icon, href, children }: { icon: ReactNode; href?: string | nul
     </>
   );
   const className = "flex items-start gap-3 text-left";
+  if (href?.startsWith("/")) {
+    return (
+      <a href={href} className={`${className} group rounded-lg transition-colors hover:text-white [&>span:last-child]:hover:text-white`}>
+        {body}
+      </a>
+    );
+  }
   if (href) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={`${className} group rounded-lg transition-colors hover:text-white [&>span:last-child]:hover:text-white`}>
@@ -68,7 +76,7 @@ function Detail({ icon, href, children }: { icon: ReactNode; href?: string | nul
   return <div className={className}>{body}</div>;
 }
 
-export function HeroInvitation({ details, registerUrl }: { details: HeroDetails; registerUrl: string }) {
+export function HeroInvitation({ details }: { details: HeroDetails }) {
   const reduced = useReducedMotion();
   const rise = (delay: number, y = 20) => ({
     initial: reduced ? false : { opacity: 0, y },
@@ -86,6 +94,17 @@ export function HeroInvitation({ details, registerUrl }: { details: HeroDetails;
       <HeroLines />
 
       <div className="mx-auto flex w-full max-w-6xl lg:w-[90%] lg:max-w-none flex-1 flex-col items-center justify-center text-center">
+        {/* The exhibition has opened: greet everyone who arrives */}
+        <motion.p
+          className="relative z-10 mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#f5d08a]/40 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#f5d08a] backdrop-blur-sm sm:text-sm"
+          {...rise(0, 12)}
+        >
+          <span className="relative flex size-2.5 shrink-0" aria-hidden="true">
+            {!reduced && <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#f5b82e] opacity-75" />}
+            <span className="relative inline-flex size-2.5 rounded-full bg-[#f5b82e]" />
+          </span>
+          Welcome to Hues That Heal 2.0
+        </motion.p>
         <motion.h1 className="relative z-10 flex flex-col items-center text-white" {...rise(0.05, 28)}>
           <span className={`${script.className} -mb-[0.35em] text-[clamp(2.2rem,5.6vw,3.8rem)] font-normal leading-none text-[#f5d08a]`}>
             Faith
@@ -107,10 +126,10 @@ export function HeroInvitation({ details, registerUrl }: { details: HeroDetails;
           {...rise(0.35)}
         >
           <div className="flex justify-start sm:justify-center sm:px-6">
-            <Detail icon={<TicketIcon />} href={registerUrl}>
-              Free entry with registration
+            <Detail icon={<CubeIcon />} href="/#studio">
+              The exhibition is open. Can&rsquo;t be here?
               <br />
-              <span className="inline-flex items-center gap-2 font-semibold text-white"><span className="underline-offset-4 decoration-1 group-hover:underline">Reserve your place</span><span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span></span>
+              <span className="inline-flex items-center gap-2 font-semibold text-white"><span className="underline-offset-4 decoration-1 group-hover:underline">View it online in 3D</span><span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span></span>
             </Detail>
           </div>
           <div className="flex justify-start sm:justify-center sm:px-6">

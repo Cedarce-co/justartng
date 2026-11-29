@@ -3,18 +3,14 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArtistSection, type ArtistDetails } from "@/components/home/ArtistSection";
-import { CountdownToast } from "@/components/home/CountdownToast";
 import { FirstCollectionSection, type FirstCollection } from "@/components/home/FirstCollectionSection";
 import { RoomCard, type StudioRoom } from "@/components/home/RoomCard";
 import { StudioInvite } from "@/components/home/StudioInvite";
 import { StudioLines } from "@/components/home/Blueprint";
 import { HeroInvitation, type HeroDetails } from "@/components/home/HeroInvitation";
 import { PartnersSection } from "@/components/home/PartnersSection";
-import { RegistrationSection } from "@/components/home/RegistrationSection";
 import { Breathe, Words } from "@/components/home/motion";
 import { useStudioOpen } from "@/components/home/useStudioOpen";
-
-const REGISTER_URL = "https://docs.google.com/forms/d/e/1FAIpQLScJrtDPSeN8l8QRCyX8wmvbngY8xdzHA-HAkkO5bKeULOs5SA/viewform";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -77,18 +73,13 @@ export function HomeExperience({
 
   return (
     <div className="bg-[#06102e] text-[#f3f7ff]">
-      <HeroInvitation details={hero} registerUrl={REGISTER_URL} />
+      <HeroInvitation details={hero} />
 
       {open && <StudioInvite />}
-
-      {/* Always in the corner: the countdown, plus "Register now" until they've clicked through. */}
-      {event && <CountdownToast startsAt={event.startsAt} registerUrl={REGISTER_URL} />}
 
       <ArtistSection artist={artist} studioOpen={open} />
 
       <PartnersSection />
-
-      {event && <RegistrationSection event={event} registerUrl={REGISTER_URL} />}
 
       <section id="studio" className="relative isolate min-h-[92svh] overflow-hidden border-t border-white/10">
         <motion.div

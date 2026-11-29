@@ -43,7 +43,9 @@ function firstCollection() {
 }
 
 export default function HomePage() {
-  const next = splitEvents().upcoming[0];
+  // The exhibition day itself: once it has started it counts as past, but its details still belong on the page.
+  const { upcoming, past } = splitEvents();
+  const next = upcoming[0] ?? past[0];
   const start = next ? Date.parse(next.startsAt) : Number.NaN;
   const hasStart = !Number.isNaN(start);
 

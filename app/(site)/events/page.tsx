@@ -56,7 +56,6 @@ function EventRow({ event }: { event: ReturnType<typeof splitEvents>["upcoming"]
       </h3>
       <p className="mt-2 text-muted">{formatWhen(event)}</p>
       {venue && <p className="mt-1">{venue}</p>}
-      <p className="mt-3 text-sm text-muted">{event.registrationOpen ? "Registration is open" : "Registration is closed"}</p>
     </article>
   );
 }

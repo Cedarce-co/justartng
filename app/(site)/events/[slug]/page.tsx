@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { events, getEvent } from "@/lib/content";
-import { countGuests } from "@/lib/db";
 import { formatWhen, publicText, safeHttpUrl } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -24,14 +23,6 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
   const event = getEvent(slug);
   if (!event) notFound();
 
-  let used = 0;
-  try {
-    used = await countGuests(event.slug);
-  } catch {
-    used = 0;
-  }
-  const remaining = event.capacity > 0 ? Math.max(0, event.capacity - used) : null;
-  const full = remaining === 0;
   const venue = publicText(event.venue);
   const address = publicText(event.address);
   const description = publicText(event.description);
@@ -82,18 +73,10 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
         </a>
       )}
       <p className="mt-8 max-w-2xl text-lg leading-relaxed">{description ?? "Details for this gathering are still being confirmed."}</p>
-      {remaining != null && (
-        <p className="mt-6 text-sm text-muted">
-          {remaining === 0 ? "No spaces left." : `${remaining} ${remaining === 1 ? "space" : "spaces"} left.`}
-        </p>
-      )}
-      {event.registrationOpen && !full ? (
-        <Link href={`/events/${event.slug}/register`} className="mt-8 inline-flex min-h-11 items-center rounded-md bg-accent px-5 text-on">
-          Register
-        </Link>
-      ) : (
-        <p className="mt-8 text-muted">{full ? "Registration is full." : "Registration is not open yet."}</p>
-      )}
+      {/* The exhibition has opened: no more registration, just the way into the 3D studio. */}
+      <Link href="/visual-studio" className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-md bg-accent px-5 font-semibold text-on">
+        View the exhibition online in 3D <span aria-hidden="true">&rarr;</span>
+      </Link>
     </article>
   );
 }
