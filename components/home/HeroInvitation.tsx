@@ -127,7 +127,7 @@ export function HeroInvitation({ details }: { details: HeroDetails }) {
         >
           <div className="flex justify-start sm:justify-center sm:px-6">
             <Detail icon={<CubeIcon />} href="/#studio">
-              The exhibition is open. Can&rsquo;t be here?
+              The event is open, and the exhibition is on.
               <br />
               <span className="inline-flex items-center gap-2 font-semibold text-white"><span className="underline-offset-4 decoration-1 group-hover:underline">View it online in 3D</span><span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span></span>
             </Detail>
