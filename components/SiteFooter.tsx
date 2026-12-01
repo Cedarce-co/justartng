@@ -54,7 +54,15 @@ export function SiteFooter() {
         </div>
         <p className="flex items-center justify-center gap-2 sm:justify-end">
           Design by
-          <Image src="/imgbg/cedarce-logowhitetext-transparent.png" alt="Cedarce" width={1037} height={240} className="h-5 w-auto" />
+          <a
+            href="https://www.cedarce.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Cedarce (opens cedarce.com in a new tab)"
+            className="inline-flex min-h-11 cursor-pointer items-center rounded-md px-1 transition-opacity hover:opacity-80"
+          >
+            <Image src="/imgbg/cedarce-logowhitetext-transparent.png" alt="Cedarce" width={1037} height={240} className="h-5 w-auto" />
+          </a>
         </p>
       </div>
     </motion.footer>
