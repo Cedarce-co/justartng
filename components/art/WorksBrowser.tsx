@@ -1,11 +1,28 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { ArtTile } from "@/components/art/ArtTile";
 import { STATUS, STATUS_ORDER, type ArtCard, type SaleStatus } from "@/lib/art";
 
 type Option = { id: string; label: string; count: number };
+
+/** How many columns the wall of paintings has: 2 on phones, 3 on tablets, 4 on wide screens. */
+function readColumns() {
+  if (window.matchMedia("(min-width: 1024px)").matches) return 4;
+  if (window.matchMedia("(min-width: 640px)").matches) return 3;
+  return 2;
+}
+
+function subscribeColumns(onChange: () => void) {
+  const queries = [window.matchMedia("(min-width: 1024px)"), window.matchMedia("(min-width: 640px)")];
+  queries.forEach((query) => query.addEventListener("change", onChange));
+  return () => queries.forEach((query) => query.removeEventListener("change", onChange));
+}
+
+function useColumns() {
+  return useSyncExternalStore(subscribeColumns, readColumns, () => 2);
+}
 
 function Chips({ name, options, value, onChange }: { name: string; options: Option[]; value: string; onChange: (id: string) => void }) {
   return (
@@ -58,6 +75,7 @@ export function WorksBrowser({
   showArtist?: boolean;
 }) {
   const reduced = useReducedMotion();
+  const columns = useColumns();
   const [artist, setArtist] = useState(artists.some((item) => item.id === initial.artist) ? initial.artist! : "all");
   const [collection, setCollection] = useState(cards.some((card) => card.collectionId === initial.collection) ? initial.collection! : "all");
   const [status, setStatus] = useState(STATUS_ORDER.includes(initial.status as SaleStatus) ? initial.status! : "all");
@@ -139,27 +157,43 @@ export function WorksBrowser({
       </p>
 
       <AnimatePresence mode="wait" initial={false}>
-        <motion.ul
-          key={key}
-          className="mt-4 columns-2 gap-4 sm:columns-3 sm:gap-6 lg:columns-4"
+        {/*
+          A wall of paintings in columns, each keeping its own shape. Paintings are dealt across the
+          columns in order (1st, 2nd, 3rd… along the top row), so the list reads left to right and the
+          first works in the list (the newest) lead the page.
+        */}
+        <motion.div
+          key={`${key}|${columns}`}
+          className="mt-4 grid items-start gap-4 sm:gap-6"
+          style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
           initial="hidden"
           animate="show"
           exit={{ opacity: 0, transition: { duration: reduced ? 0 : 0.15 } }}
-          variants={{ hidden: {}, show: { transition: { staggerChildren: reduced ? 0 : 0.05 } } }}
         >
-          {shown.map((card, index) => (
-            <motion.li
-              key={card.slug}
-              className="mb-6 break-inside-avoid sm:mb-8"
-              variants={{
-                hidden: reduced ? { opacity: 1 } : { opacity: 0, y: 24, scale: 0.97 },
-                show: { opacity: 1, y: 0, scale: 1, transition: { duration: reduced ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] } },
-              }}
-            >
-              <ArtTile card={card} showArtist={showArtist} priority={index < 4} />
-            </motion.li>
+          {Array.from({ length: columns }, (_, column) => (
+            <ul key={column} className="flex flex-col gap-6 sm:gap-8">
+              {shown.map((card, index) =>
+                index % columns === column ? (
+                  <motion.li
+                    key={card.slug}
+                    variants={{
+                      hidden: reduced ? { opacity: 1 } : { opacity: 0, y: 24, scale: 0.97 },
+                      show: {
+                        opacity: 1,
+                        y: 0,
+                        scale: 1,
+                        // In reading order: along the top row first, then the next row.
+                        transition: { duration: reduced ? 0 : 0.5, delay: reduced ? 0 : Math.min(index, 16) * 0.05, ease: [0.22, 1, 0.36, 1] },
+                      },
+                    }}
+                  >
+                    <ArtTile card={card} showArtist={showArtist} priority={index < columns} />
+                  </motion.li>
+                ) : null,
+              )}
+            </ul>
           ))}
-        </motion.ul>
+        </motion.div>
       </AnimatePresence>
       {shown.length === 0 && <p className="py-16 text-center text-white/60">No artworks match these filters.</p>}
     </div>

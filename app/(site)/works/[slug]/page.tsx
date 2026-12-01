@@ -41,7 +41,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
         title: work.title,
         artist: work.artist,
         artistId: artist?.id ?? "",
-        artistRole: artist ? `${artist.role} · ${artist.title}` : "",
+        artistRole: artist?.title ?? "",
         artistAccent: artist?.accent ?? "#f5d08a",
         year: work.year,
         medium: work.medium,
