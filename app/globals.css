@@ -2,14 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+/* One look across the site: the Hues That Heal navy, with gold for actions. */
 :root {
-  --bg: #171614;
-  --paper: #22201d;
-  --ink: #efebe4;
-  --muted: #a39d92;
-  --line: #3a3631;
-  --accent: #7fb8bd;
-  --on-accent: #10201f;
+  --bg: #06102e;
+  --paper: #0b1a4d;
+  --ink: #f3f7ff;
+  --muted: #9fb0d6;
+  --line: #1f3170;
+  --accent: #f5d08a;
+  --on-accent: #1a140c;
   --danger: #f0b4b4;
   color-scheme: dark;
 }
@@ -20,9 +21,25 @@ body {
   color: var(--ink);
 }
 
-/* Glide to in-page sections such as the 3D studio; the reduced-motion rule below turns this off. */
+/* Glide to in-page sections such as the artists; the reduced-motion rule below turns this off. */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Swipeable rows on phones: scroll sideways without showing a scrollbar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Soft fade at both ends of a moving row of paintings. */
+.fade-x {
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
 }
 
 body {

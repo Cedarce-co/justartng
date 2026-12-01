@@ -1,9 +1,6 @@
 import { HomeExperience } from "@/components/home/HomeExperience";
-import { getRoom, isSold, isStudioOpen, mainRoom, roomWorks, rooms, site, splitEvents, studioHref, studioOpensAt, textureUrl } from "@/lib/content";
-import { formatWhen, publicText, safeHttpUrl } from "@/lib/format";
-
-// Re-check every few minutes, so the studio buttons unlock on the opening day.
-export const revalidate = 300;
+import { artistImage, artists, artistWorks, collections, getWork, splitEvents, statusOf, thumbUrl, toCard, works } from "@/lib/content";
+import { publicText, safeHttpUrl } from "@/lib/format";
 
 const heroDate = new Intl.DateTimeFormat("en-GB", {
   weekday: "long",
@@ -12,88 +9,57 @@ const heroDate = new Intl.DateTimeFormat("en-GB", {
   year: "numeric",
   timeZone: "Africa/Lagos",
 });
-const heroTime = new Intl.DateTimeFormat("en-GB", {
-  hour: "numeric",
-  minute: "2-digit",
-  hour12: true,
-  timeZone: "Africa/Lagos",
-});
-
-function artistDetails() {
-  const instagram = site.socials.find((link) => link.label.toLowerCase() === "instagram");
-  const url = instagram ? safeHttpUrl(instagram.url) : null;
-  const handle = url ? `@${new URL(url).pathname.replace(/\//g, "")}` : null;
-  return {
-    bio: (publicText(site.bio) ?? "").split(/\n\s*\n/).filter(Boolean),
-    instagram: url && handle ? { handle, url } : null,
-  };
-}
-
-/** Hues That Heal 1.0, for its own section on the home page. */
-function firstCollection() {
-  const room = getRoom("hues-1");
-  if (!room) return null;
-  const list = roomWorks(room);
-  return {
-    name: room.name,
-    href: studioHref(room),
-    count: list.length,
-    sold: list.filter(isSold).length,
-  };
-}
 
 export default function HomePage() {
-  // The exhibition day itself: once it has started it counts as past, but its details still belong on the page.
+  // Hues That Heal 2.0: kept on the hero, as the exhibition these works come from.
   const { upcoming, past } = splitEvents();
-  const next = upcoming[0] ?? past[0];
-  const start = next ? Date.parse(next.startsAt) : Number.NaN;
-  const hasStart = !Number.isNaN(start);
+  const event = upcoming[0] ?? past[0];
+  const start = event ? Date.parse(event.startsAt) : Number.NaN;
 
   return (
     <HomeExperience
       hero={{
         edition: "2.0",
-        date: hasStart ? heroDate.format(start) : null,
-        time: hasStart ? `Doors open ${heroTime.format(start)} WAT` : null,
-        venue: next ? publicText(next.venue) : null,
-        address: next ? publicText(next.address) : null,
-        map: next ? safeHttpUrl(next.mapUrl) : null,
+        date: Number.isNaN(start) ? null : heroDate.format(start),
+        venue: event ? publicText(event.venue) : null,
+        address: event ? publicText(event.address) : null,
+        map: event ? safeHttpUrl(event.mapUrl) : null,
         credit: "Olalekan Isiaka  |  with Melody Osagie + Omotosho John",
+        onSale: works.filter((work) => statusOf(work) === "on-sale").length,
       }}
-      artist={artistDetails()}
-      studio={{
-        count: mainRoom.works.length,
-        room: mainRoom.name,
-        subtitle: mainRoom.subtitle,
-        open: isStudioOpen(),
-        opensAt: studioOpensAt(),
-        rooms: rooms.map((room) => {
-          const [first] = roomWorks(room);
-          return {
-            id: room.id,
-            name: room.name,
-            subtitle: room.subtitle,
-            href: studioHref(room),
-            count: room.works.length,
-            // The room's first painting, as the cover of its card.
-            cover: first ? { src: textureUrl(first.image, "standard"), width: first.imageWidth, height: first.imageHeight } : null,
-          };
-        }),
-      }}
-      event={
-        next
-          ? {
-              title: next.title,
-              startsAt: hasStart ? next.startsAt : null,
-              when: formatWhen(next),
-              venue: publicText(next.venue),
-              address: publicText(next.address),
-              description: publicText(next.description),
-              map: safeHttpUrl(next.mapUrl),
-            }
-          : null
-      }
-      firstCollection={firstCollection()}
+      artists={artists.map((artist) => {
+        const list = artistWorks(artist);
+        return {
+          id: artist.id,
+          name: artist.name,
+          displayName: artist.displayName,
+          role: artist.role,
+          title: artist.title,
+          location: artist.location,
+          intro: artist.intro,
+          bio: artist.bio.split(/\n\s*\n/).filter(Boolean),
+          quote: artist.quote,
+          instagram: safeHttpUrl(artist.instagram) ?? "",
+          accent: artist.accent,
+          image: artistImage(artist),
+          cards: list.map(toCard),
+          firstCollection: list.filter((work) => collections.find((item) => item.id === "hues-1")?.works.includes(work.slug)).map(toCard),
+        };
+      })}
+      collections={collections.map((collection) => {
+        const list = collection.works.map(getWork).filter((work) => work !== null);
+        return {
+          id: collection.id,
+          name: collection.name,
+          subtitle: collection.subtitle,
+          year: collection.year,
+          intro: collection.intro,
+          count: list.length,
+          onSale: list.filter((work) => statusOf(work) === "on-sale").length,
+          covers: list.slice(0, 3).map((work) => ({ src: thumbUrl(work.image), alt: work.alt })),
+        };
+      })}
+      total={works.length}
     />
   );
 }

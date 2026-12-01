@@ -14,19 +14,21 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export type HeroDetails = {
   edition: string;
   date: string | null;
-  time: string | null;
   venue: string | null;
   address: string | null;
   map: string | null;
   credit: string;
+  /** How many originals can still be bought. */
+  onSale: number;
 };
 
-/** A cube, for the 3D exhibition. */
-function CubeIcon() {
+/** A framed painting, for the collection. */
+function FrameIcon() {
   return (
     <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" className="size-8">
-      <path d="M16 3 28 9.5v13L16 29 4 22.5v-13L16 3Z" />
-      <path d="M4 9.5 16 16l12-6.5M16 16v13" />
+      <rect x="4" y="5" width="24" height="22" rx="2" />
+      <path d="m8 22 6-7 4 4 3-3 4 6" strokeLinecap="round" />
+      <circle cx="11" cy="11" r="2" />
     </svg>
   );
 }
@@ -94,7 +96,7 @@ export function HeroInvitation({ details }: { details: HeroDetails }) {
       <HeroLines />
 
       <div className="mx-auto flex w-full max-w-6xl lg:w-[90%] lg:max-w-none flex-1 flex-col items-center justify-center text-center">
-        {/* The exhibition has opened: greet everyone who arrives */}
+        {/* The exhibition has passed, but its works live on and are for sale */}
         <motion.p
           className="relative z-10 mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#f5d08a]/40 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#f5d08a] backdrop-blur-sm sm:text-sm"
           {...rise(0, 12)}
@@ -103,7 +105,7 @@ export function HeroInvitation({ details }: { details: HeroDetails }) {
             {!reduced && <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#f5b82e] opacity-75" />}
             <span className="relative inline-flex size-2.5 rounded-full bg-[#f5b82e]" />
           </span>
-          Welcome to Hues That Heal 2.0
+          {details.onSale > 0 ? `${details.onSale} originals still available` : "The collection is online"}
         </motion.p>
         <motion.h1 className="relative z-10 flex flex-col items-center text-white" {...rise(0.05, 28)}>
           <span className={`${script.className} -mb-[0.35em] text-[clamp(2.2rem,5.6vw,3.8rem)] font-normal leading-none text-[#f5d08a]`}>
@@ -126,20 +128,22 @@ export function HeroInvitation({ details }: { details: HeroDetails }) {
           {...rise(0.35)}
         >
           <div className="flex justify-start sm:justify-center sm:px-6">
-            <Detail icon={<CubeIcon />} href="/#studio">
-              The event is open, and the exhibition is on.
+            <Detail icon={<FrameIcon />} href="/works">
+              The paintings are still available.
               <br />
-              <span className="inline-flex items-center gap-2 font-semibold text-white"><span className="underline-offset-4 decoration-1 group-hover:underline">View it online in 3D</span><span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span></span>
+              <span className="inline-flex items-center gap-2 font-semibold text-white"><span className="underline-offset-4 decoration-1 group-hover:underline">Own a piece of the collection</span><span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span></span>
             </Detail>
           </div>
           <div className="flex justify-start sm:justify-center sm:px-6">
             <Detail icon={<ClockIcon />}>
-              {details.date ?? "Date to be announced"}
-              {details.time && (
+              {details.date ? (
                 <>
+                  Exhibited {details.date}
                   <br />
-                  {details.time}
+                  <span className="text-white/65">Thank you to everyone who came</span>
                 </>
+              ) : (
+                "Hues That Heal 2.0"
               )}
             </Detail>
           </div>
@@ -197,6 +201,40 @@ export function HeroInvitation({ details }: { details: HeroDetails }) {
               </span>
             ))}
           </p>
+
+          {/* The calls to action: collect a painting, or meet the artists first */}
+          <div className="flex w-full max-w-md flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row">
+            <motion.a
+              href="/works"
+              className="group relative inline-flex min-h-14 items-center justify-center gap-2 overflow-hidden rounded-full bg-[#f5d08a] px-8 text-base font-bold text-[#1a140c] shadow-[0_16px_40px_rgba(245,184,46,0.35)]"
+              whileHover={reduced ? undefined : { scale: 1.04 }}
+              whileTap={reduced ? undefined : { scale: 0.96 }}
+              animate={reduced ? undefined : { boxShadow: ["0 16px 40px rgba(245,184,46,0.25)", "0 16px 50px rgba(245,184,46,0.55)", "0 16px 40px rgba(245,184,46,0.25)"] }}
+              transition={reduced ? undefined : { boxShadow: { duration: 2.6, repeat: Infinity, ease: "easeInOut" } }}
+            >
+              {!reduced && (
+                <motion.span
+                  className="pointer-events-none absolute inset-y-0 w-1/3 -skew-x-12 bg-white/50 blur-sm"
+                  initial={{ left: "-40%" }}
+                  animate={{ left: ["-40%", "140%"] }}
+                  transition={{ duration: 1.3, repeat: Infinity, repeatDelay: 2.6, ease: "easeInOut" }}
+                  aria-hidden="true"
+                />
+              )}
+              <span className="relative">Collect a painting</span>
+              <span className="relative transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
+                &rarr;
+              </span>
+            </motion.a>
+            <motion.a
+              href="#artists"
+              className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-white/30 bg-white/5 px-8 text-base font-semibold text-white backdrop-blur-md hover:bg-white hover:text-[#06102e]"
+              whileHover={reduced ? undefined : { scale: 1.04 }}
+              whileTap={reduced ? undefined : { scale: 0.96 }}
+            >
+              Meet the artists
+            </motion.a>
+          </div>
         </motion.div>
       </div>
     </section>

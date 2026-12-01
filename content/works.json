@@ -16,6 +16,7 @@
   },
   {
     "slug": "the-promise",
+    "price": 2000000,
     "title": "The Promise",
     "artist": "Olalekan Isiaka",
     "year": "2026",
@@ -31,6 +32,7 @@
   },
   {
     "slug": "the-good-fight-of-faith",
+    "price": 2500000,
     "title": "The Good Fight of Faith",
     "artist": "Olalekan Isiaka",
     "year": "2026",
@@ -61,6 +63,7 @@
   },
   {
     "slug": "faith-alive-the-power-of-a-touch",
+    "price": 2500000,
     "title": "Faith Alive: The Power of a Touch",
     "artist": "Olalekan Isiaka",
     "year": "2026",
@@ -122,6 +125,7 @@
   },
   {
     "slug": "unwavering",
+    "price": 2500000,
     "title": "Unwavering",
     "artist": "Olalekan Isiaka",
     "year": "2026",
@@ -310,6 +314,7 @@
   },
   {
     "slug": "this-little-light-of-mine",
+    "price": 800000,
     "title": "This Little Light of Mine",
     "artist": "Olalekan Isiaka",
     "year": "2026",
@@ -325,6 +330,7 @@
   },
   {
     "slug": "african-bride-of-christ",
+    "price": 1400000,
     "title": "African Bride of Christ",
     "artist": "Melody Osagie",
     "year": "2026",
@@ -340,6 +346,7 @@
   },
   {
     "slug": "childlike-faith",
+    "price": 1000000,
     "title": "Childlike Faith",
     "artist": "Melody Osagie",
     "year": "2026",
@@ -355,6 +362,7 @@
   },
   {
     "slug": "renewed-mind",
+    "price": 1000000,
     "title": "Renewed Mind",
     "artist": "Melody Osagie",
     "year": "2026",
@@ -370,6 +378,7 @@
   },
   {
     "slug": "even-kings-bow",
+    "price": 1500000,
     "title": "Even Kings Bow",
     "artist": "Melody Osagie",
     "year": "2026",
@@ -385,6 +394,7 @@
   },
   {
     "slug": "unbothered",
+    "price": 1000000,
     "title": "Unbothered",
     "artist": "Melody Osagie",
     "year": "2026",
@@ -400,6 +410,7 @@
   },
   {
     "slug": "eye-on-the-cross",
+    "price": 1150000,
     "title": "Eye on the Cross",
     "artist": "Melody Osagie",
     "year": "2026",
@@ -415,6 +426,7 @@
   },
   {
     "slug": "walk-by-faith-not-by-sight",
+    "price": 1200000,
     "title": "Walk by Faith, Not by Sight",
     "artist": "Melody Osagie",
     "year": "2026",
@@ -430,6 +442,7 @@
   },
   {
     "slug": "well-done",
+    "price": 1100000,
     "title": "Well Done",
     "artist": "Melody Osagie",
     "year": "2026",
@@ -520,6 +533,7 @@
   },
   {
     "slug": "the-narrow-way",
+    "price": 2500000,
     "title": "The Narrow Way",
     "artist": "Omotosho John",
     "year": "2026",

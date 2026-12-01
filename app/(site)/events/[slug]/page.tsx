@@ -73,9 +73,9 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
         </a>
       )}
       <p className="mt-8 max-w-2xl text-lg leading-relaxed">{description ?? "Details for this gathering are still being confirmed."}</p>
-      {/* The exhibition has opened: no more registration, just the way into the 3D studio. */}
-      <Link href="/visual-studio" className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-md bg-accent px-5 font-semibold text-on">
-        View the exhibition online in 3D <span aria-hidden="true">&rarr;</span>
+      {/* The exhibition has passed: its works are still for sale. */}
+      <Link href="/works" className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 font-semibold text-on">
+        See the artworks <span aria-hidden="true">&rarr;</span>
       </Link>
     </article>
   );

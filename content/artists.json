@@ -1,0 +1,46 @@
+[
+  {
+    "id": "olalekan-isiaka",
+    "name": "Olalekan Isiaka",
+    "displayName": "Olalekan “Swanky” Isiaka",
+    "role": "Lead artist",
+    "title": "Visual artist & production designer",
+    "location": "Lagos, Nigeria",
+    "intro": "Painting the living power of faith in mixed media and acrylic: works of love, hope and healing.",
+    "bio": "Olalekan Isiaka, popularly known as Swanky, is a Nigerian visual artist and accomplished production designer whose creative practice is deeply rooted in his passion for art, storytelling, and faith. Trained in Painting, Swanky works primarily with mixed media and acrylic on canvas, creating vibrant, expressive works that explore the intersection of faith, human experience, healing, and creative renewal.\n\nHis paintings celebrate the living power of faith, drawing from personal and spiritual journeys to communicate hope, transformation, resilience, and the restorative power of belief.\n\nThrough vibrant colours, expressive forms, and layered visual narratives, his works invite viewers to look beyond aesthetics and connect with the deeper stories of faith and the human experience.",
+    "quote": "Every space I design is rooted in faith, cultural authenticity and immersive storytelling.",
+    "portrait": { "src": "/imgbg/lekan-portrait.png", "width": 436, "height": 629, "alt": "Olalekan Isiaka in a black hat, resting his chin on his hand" },
+    "instagram": "https://www.instagram.com/lekanswanky/",
+    "accent": "#f5b82e"
+  },
+  {
+    "id": "melody-osagie",
+    "name": "Melody Osagie",
+    "displayName": "Melody Osagie",
+    "role": "Featured artist",
+    "title": "Visual artist",
+    "location": "Nigeria",
+    "intro": "Drawings in charcoal, graphite, acrylic and Ankara fabric that speak of surrender, trust and the reward of faith.",
+    "bio": "Melody Osagie is a featured artist of Hues That Heal 2.0.\n\nHer drawings bring together graphite, charcoal and acrylic, and many weave in real Ankara fabric, so the richness of African culture sits inside every piece: a bride crowned in African splendour, a king who bows his head, a woman who walks by faith with her eyes closed.\n\nEach work carries a word of Scripture, and speaks of surrender, trust and the reward of a faithful life.",
+    "quote": "Sometimes the greatest expression of faith is simply letting go and trusting the Father.",
+    "portrait": null,
+    "cover": "african-bride-of-christ",
+    "instagram": "",
+    "accent": "#f97316"
+  },
+  {
+    "id": "omotosho-john",
+    "name": "Omotosho John",
+    "displayName": "Omotosho John",
+    "role": "Featured artist",
+    "title": "Visual artist",
+    "location": "Nigeria",
+    "intro": "Gospel moments in thick, knife-built colour: light that keeps finding its way into hard places.",
+    "bio": "Omotosho John is a featured artist of Hues That Heal 2.0.\n\nHis paintings return to moments from the Gospels: the empty jars at Cana, the upper room where glory falls, the hand that reached for the hem of His garment. Many are built up thick with the palette knife, so the light catches every ridge.\n\nAcross storm, crowd and narrow road, his works keep finding the same thing: a light that refuses to go out.",
+    "quote": "Peace is not the absence of the storm. Peace is a light that refuses to go out in the middle of it.",
+    "portrait": null,
+    "cover": "glory-in-the-upper-room",
+    "instagram": "",
+    "accent": "#38bdf8"
+  }
+]
