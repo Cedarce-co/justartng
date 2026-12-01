@@ -105,9 +105,26 @@ export function artistOf(work: Pick<Work, "artist">) {
   return artists.find((artist) => artist.name === work.artist) ?? null;
 }
 
+/** Collections no longer shown on the site. Hues That Heal 1.0 was retired at Lekan's request. */
+const RETIRED_COLLECTIONS = ["hues-1"];
+
+/**
+ * Whether a painting is shown in the lists on the site.
+ * Paintings from retired collections are left out; their pages still open from old links.
+ */
+export function isListed(work: Work) {
+  const collection = collectionOf(work);
+  return !(collection && RETIRED_COLLECTIONS.includes(collection.id));
+}
+
+/** Every painting shown in the lists on the site. */
+export function listedWorks() {
+  return works.filter(isListed);
+}
+
 /** An artist's works: the newest collection first, then the first collection. */
 export function artistWorks(artist: Artist) {
-  const mine = works.filter((work) => work.artist === artist.name);
+  const mine = works.filter((work) => work.artist === artist.name && isListed(work));
   const rank = (work: Work) => {
     const index = collections.findIndex((collection) => collection.works.includes(work.slug));
     return index < 0 ? collections.length : index;
