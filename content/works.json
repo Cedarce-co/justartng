@@ -147,15 +147,16 @@
     "medium": "Mixed media",
     "size": "92 × 122 cm",
     "writeup": "In literature, music, and art, “backing a baby” is often used as a metaphor for unconditional support, protection, and resilience. It signifies a mother carrying the weight of the future, nurturing the next generation while continuing to move forward with strength and grace.\n\n“A baby carried on the back doesn’t know how long the journey is.”\n\nA proverb reflecting the absolute trust and rest a child finds in their mother.",
-    "image": "/art/bond.webp",
+    "image": "/art/bond-2026.webp",
     "alt": "A woman in profile, built from geometric patterns, carries a baby on her back. The child is wrapped in a cloth of circles and stripes.",
-    "imageWidth": 822,
-    "imageHeight": 1168,
-    "widthM": 0.86,
+    "imageWidth": 775,
+    "imageHeight": 1024,
+    "widthM": 0.92,
     "heightM": 1.22
   },
   {
     "slug": "syrophoenician-woman",
+    "status": "sold",
     "title": "Syrophoenician Woman",
     "artist": "Olalekan Isiaka",
     "year": "2026",
@@ -314,6 +315,7 @@
   },
   {
     "slug": "this-little-light-of-mine",
+    "status": "sold",
     "price": 800000,
     "title": "This Little Light of Mine",
     "artist": "Olalekan Isiaka",
@@ -458,6 +460,7 @@
   },
   {
     "slug": "waiting-beside-the-empty-jars",
+    "price": 800000,
     "title": "Waiting Beside the Empty Jars",
     "artist": "Omotosho John",
     "year": "2026",
@@ -473,6 +476,7 @@
   },
   {
     "slug": "glory-in-the-upper-room",
+    "price": 1000000,
     "title": "Glory in the Upper Room",
     "artist": "Omotosho John",
     "year": "2026",
@@ -488,6 +492,7 @@
   },
   {
     "slug": "peace-in-chaos-2026",
+    "price": 1000000,
     "title": "Peace in Chaos",
     "artist": "Omotosho John",
     "year": "2026",
@@ -503,6 +508,7 @@
   },
   {
     "slug": "just-one-touch",
+    "price": 800000,
     "title": "Just One Touch",
     "artist": "Omotosho John",
     "year": "2026",
@@ -518,6 +524,7 @@
   },
   {
     "slug": "the-gathering",
+    "price": 800000,
     "title": "The Gathering",
     "artist": "Omotosho John",
     "year": "2026",
@@ -533,7 +540,7 @@
   },
   {
     "slug": "the-narrow-way",
-    "price": 2500000,
+    "price": 800000,
     "title": "The Narrow Way",
     "artist": "Omotosho John",
     "year": "2026",
