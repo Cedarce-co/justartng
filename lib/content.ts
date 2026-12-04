@@ -81,6 +81,8 @@ export type SiteContent = {
   socials: SocialLink[];
   /** The short form behind every Buy button. */
   interestForm: string;
+  /** The Hues That Heal merch store waiting list. */
+  merchForm: string;
 };
 
 export const works = worksJson as Work[];

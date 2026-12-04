@@ -1,5 +1,5 @@
 import { HomeExperience } from "@/components/home/HomeExperience";
-import { artistImage, artists, artistWorks, listedWorks, splitEvents, statusOf, toCard } from "@/lib/content";
+import { artistImage, artists, artistWorks, listedWorks, site, splitEvents, statusOf, toCard } from "@/lib/content";
 import { publicText, safeHttpUrl } from "@/lib/format";
 
 const heroDate = new Intl.DateTimeFormat("en-GB", {
@@ -49,6 +49,7 @@ export default function HomePage() {
         };
       })}
       total={listed.length}
+      merchForm={site.merchForm}
     />
   );
 }
