@@ -42,11 +42,12 @@ function ClockIcon() {
   );
 }
 
-function PinIcon() {
+/** A tee, for the merch waiting list. */
+function TeeIcon() {
   return (
     <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" className="size-8">
-      <path d="M16 29s-9-8.4-9-15a9 9 0 0 1 18 0c0 6.6-9 15-9 15Z" />
-      <circle cx="16" cy="14" r="3.5" />
+      <path d="M12 4h8c0 2.2-1.8 4-4 4s-4-1.8-4-4Z" />
+      <path d="M12 4 4 8l2.5 6 3.5-1.5V28h12V12.5l3.5 1.5L28 8l-8-4" />
     </svg>
   );
 }
@@ -78,7 +79,7 @@ function Detail({ icon, href, children }: { icon: ReactNode; href?: string | nul
   return <div className={className}>{body}</div>;
 }
 
-export function HeroInvitation({ details }: { details: HeroDetails }) {
+export function HeroInvitation({ details, merchForm }: { details: HeroDetails; merchForm: string }) {
   const reduced = useReducedMotion();
   const rise = (delay: number, y = 20) => ({
     initial: reduced ? false : { opacity: 0, y },
@@ -140,7 +141,7 @@ export function HeroInvitation({ details }: { details: HeroDetails }) {
                 <>
                   Exhibited {details.date}
                   <br />
-                  <span className="text-white/65">Thank you to everyone who came</span>
+                  <span className="text-white/65">{details.address ?? details.venue ?? "Lagos"}</span>
                 </>
               ) : (
                 "Hues That Heal 2.0"
@@ -148,8 +149,10 @@ export function HeroInvitation({ details }: { details: HeroDetails }) {
             </Detail>
           </div>
           <div className="flex justify-start sm:justify-center sm:px-6">
-            <Detail icon={<PinIcon />} href={details.map}>
-              {details.address ?? details.venue ?? "Venue to be announced"}
+            <Detail icon={<TeeIcon />} href={merchForm}>
+              Hues That Heal 2.0 merch is on the way.
+              <br />
+              <span className="inline-flex items-center gap-2 font-semibold text-white"><span className="underline-offset-4 decoration-1 group-hover:underline">Join the waiting list</span><span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span></span>
             </Detail>
           </div>
         </motion.div>

@@ -23,7 +23,7 @@ export function HomeExperience({
 }) {
   return (
     <div className="bg-[#06102e] text-[#f3f7ff]">
-      <HeroInvitation details={hero} />
+      <HeroInvitation details={hero} merchForm={merchForm} />
       <MeetTheArtists artists={artists} total={total} />
       {artists.map((artist, index) => (
         <ArtistFeature key={artist.id} artist={artist} index={index} />
